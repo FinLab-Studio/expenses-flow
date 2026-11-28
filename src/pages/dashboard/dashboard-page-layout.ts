@@ -6,7 +6,7 @@ import {
 } from '@/entities/transactions/operations/calculate-balance';
 import { createElement } from '@/shared/lib/dom/create-element';
 import { createBudgetProgress } from '@/widgets/budget-progress/budget-progress';
-import { MONTHLY_BUDGET } from '@/widgets/budget-progress/model/constants';
+import { MONTHLY_BUDGET } from '@/entities/budget/constants';
 import { createDashboardSummary } from '@/widgets/dashboard-summary/ui/dashboard-summary';
 import { createExpensesByMonth } from '@/widgets/expenses-by-month/expenses-by-month';
 import { createRecentTransactions } from '@/widgets/recent-transactions/recent-transactions';
@@ -15,6 +15,7 @@ import { createSpendingByCategory } from '@/widgets/spending-by-category/spendin
 interface DashboardPageLayout {
   element: HTMLElement;
   updateMonth: (month: Temporal.PlainYearMonth) => void;
+  destroy: () => void; // frees the charts when the user leaves the page
 }
 
 export async function createDashboardPageLayout(
@@ -86,5 +87,6 @@ export async function createDashboardPageLayout(
   return {
     element,
     updateMonth,
+    destroy: () => spendingByCategory.destroy(),
   };
 }
