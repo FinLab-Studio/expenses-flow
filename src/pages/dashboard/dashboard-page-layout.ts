@@ -6,7 +6,7 @@ import {
 } from '@/entities/transactions/operations/calculate-balance';
 import { createElement } from '@/shared/lib/dom/create-element';
 import { createBudgetProgress } from '@/widgets/budget-progress/budget-progress';
-import { MONTHLY_BUDGET } from '@/widgets/budget-progress/model/constants';
+import { MONTHLY_BUDGET } from '@/entities/budget/constants';
 import { createDashboardSummary } from '@/widgets/dashboard-summary/ui/dashboard-summary';
 import { createExpensesByMonth } from '@/widgets/expenses-by-month/expenses-by-month';
 import { createRecentTransactions } from '@/widgets/recent-transactions/recent-transactions';

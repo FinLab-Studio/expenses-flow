@@ -4,7 +4,7 @@ import {
   type BalancePeriod,
 } from '@/entities/transactions/operations/calculate-balance';
 import { createElement } from '@/shared/lib/dom/create-element';
-import { MONTHLY_BUDGET } from '../budget-progress/model/constants';
+import { MONTHLY_BUDGET } from '@/entities/budget/constants';
 import { formatMoney } from '@/shared/lib/money';
 
 interface ExpensesByMonthOptions {

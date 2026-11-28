@@ -1,5 +1,5 @@
 import type { BudgetStatus } from '@/shared/types/budget-status.type';
-import { BUDGET_WARNING_THRESHOLD } from '@/widgets/budget-progress/model/constants';
+import { BUDGET_WARNING_THRESHOLD } from './constants';
 
 /**
  * Monthly budget status (decided 23.11): below 80% — 'ok', from 80% to 100% inclusive —
