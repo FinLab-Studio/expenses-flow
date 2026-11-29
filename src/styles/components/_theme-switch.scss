@@ -1,0 +1,18 @@
+// Light / Dark at the bottom of the sidebar: the shared .segmented control stretched to the width,
+// each option is an icon + text.
+
+.theme-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.theme-switch__option {
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.theme-switch__icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}

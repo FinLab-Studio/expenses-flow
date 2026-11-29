@@ -288,6 +288,7 @@ function createCategoryOption(category: Category, checked: boolean): HTMLLabelEl
   const iconBox = createElement('span', { classNames: 'category-picker__icon', children: [icon] });
   iconBox.style.setProperty('--category-icon-color', colors.icon);
   iconBox.style.setProperty('--category-icon-tint', colors.tint);
+  iconBox.style.setProperty('--category-icon-dark', colors.dark);
 
   return createElement('label', {
     classNames: 'category-picker__option',

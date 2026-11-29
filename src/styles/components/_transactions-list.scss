@@ -107,6 +107,12 @@
       border-radius: 10px;
       background-color: var(--category-icon-tint);
       color: var(--category-icon-color);
+
+      // Dark theme: the light shade of the category color on its faint tint (artboard NightDashboard)
+      :root[data-theme='dark'] & {
+        background-color: color-mix(in srgb, var(--category-icon-dark) 18%, transparent);
+        color: var(--category-icon-dark);
+      }
     }
 
     &__icon {
@@ -145,7 +151,7 @@
 .transaction-list__empty {
   padding: var(--space-8);
   text-align: center;
-  color: var(--text-secondary);
+  color: var(--color-text-muted);
 }
 
 .transaction-item__amount--income {

@@ -41,6 +41,7 @@ export const TEAM: TeamMember[] = [
       'Money utils, localStorage repositories and currency settings',
       'Transaction form with validation',
       'Budget status check and fixes from code review',
+      'Light and dark theme switch',
     ],
   },
   {

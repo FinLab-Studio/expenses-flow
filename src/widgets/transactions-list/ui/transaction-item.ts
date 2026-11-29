@@ -46,6 +46,7 @@ export function createTransactionItem({
 
   iconWrapper.style.setProperty('--category-icon-color', categoryColors.icon);
   iconWrapper.style.setProperty('--category-icon-tint', categoryColors.tint);
+  iconWrapper.style.setProperty('--category-icon-dark', categoryColors.dark);
 
   const description = createElement('span', {
     classNames: 'transaction-item__description',

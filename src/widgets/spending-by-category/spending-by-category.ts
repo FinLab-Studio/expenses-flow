@@ -103,6 +103,10 @@ export function createSpendingByCategory({
             {
               data: chartData.map(({ amount }) => amount),
               backgroundColor: chartData.map(({ color }) => color),
+              // Gaps instead of white borders: the card shows through them in both themes,
+              // so the chart needs no redraw when the theme changes
+              borderWidth: 0,
+              spacing: 2,
             },
           ],
         },
