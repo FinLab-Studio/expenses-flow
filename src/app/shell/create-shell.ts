@@ -1,3 +1,4 @@
+import { createThemeSwitch } from '@/features/switch-theme';
 import { createElement } from '@/shared/lib/dom/create-element';
 
 export interface NavLink {
@@ -17,7 +18,7 @@ const LOGO = `<svg class="sidebar__logo-mark" width="32" height="32" viewBox="0 
   <path d="M8 21l5-5 4 3 7-8" />
 </svg>`;
 
-// Desktop layout: sidebar on the left, the page on the right.
+// Desktop layout: sidebar on the left (links, theme switch at the bottom), the page on the right.
 // Static markup only: titles and icons come from the route table, never from user input.
 export function createShell(links: NavLink[]): Shell {
   const nav = document.createElement('nav');
@@ -29,6 +30,7 @@ export function createShell(links: NavLink[]): Shell {
     <div class="sidebar__footer">
       <p class="sidebar__note">Your data stays in this browser. No sign-up needed.</p>
     </div>`;
+  nav.querySelector('.sidebar__footer')?.prepend(createThemeSwitch());
 
   const outlet = createElement('main', { classNames: 'app-main' });
   outlet.id = 'main';
