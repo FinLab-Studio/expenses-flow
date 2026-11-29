@@ -1,3 +1,5 @@
+@use '../mixins' as mx;
+
 .balance-summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -39,6 +41,27 @@
   &__card--expense {
     .balance-summary__amount {
       color: var(--color-expense);
+    }
+  }
+}
+
+// Phone (artboard MobileTransactions): three small cards in a row, the amounts stay on one line
+@include mx.down(md) {
+  .balance-summary {
+    gap: var(--space-2);
+
+    &__card {
+      gap: var(--space-1);
+      padding: 10px var(--space-3);
+    }
+
+    &__label {
+      font-size: 11px;
+    }
+
+    &__amount {
+      font-size: var(--font-size-lg);
+      overflow-wrap: normal;
     }
   }
 }
