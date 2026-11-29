@@ -6,20 +6,21 @@ export interface Feature {
   icon: string; // inner SVG markup, viewBox 0 0 24 24 (from the design)
 }
 
+// Only what the release can do: no deleting yet, and the budget limit is fixed (3000,00).
 export const FEATURES: Feature[] = [
   {
     title: 'Track income and expenses',
-    text: 'Add, edit and delete operations by category. Filter history by dates and categories.',
+    text: 'Add and edit transactions by category. Filter the history by dates, category and type, or search it.',
     icon: '<path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3" />',
   },
   {
     title: 'Stay within budget',
-    text: 'Set a monthly limit. FinLab warns you at 80% and shows when you go over.',
+    text: 'See your spending against a monthly budget: a warning at 80% and a clear signal when you go over.',
     icon: '<circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 9 9h-9z" />',
   },
   {
     title: 'See the trends',
-    text: 'Spending by category and month-to-month comparison for the last six months.',
+    text: 'Spending by category, the last six months side by side and a comparison with the month before.',
     icon: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />',
   },
 ];
@@ -27,7 +28,7 @@ export const FEATURES: Feature[] = [
 export interface TeamMember {
   name: string;
   github: string; // GitHub login
-  contributions: string[]; // updated before the release
+  contributions: string[]; // by merged PRs; updated before the release
 }
 
 export const TEAM: TeamMember[] = [
@@ -35,20 +36,22 @@ export const TEAM: TeamMember[] = [
     name: 'Alena',
     github: 'AlenaVP',
     contributions: [
-      'Project setup: Vite, TypeScript, Vitest, ESLint, Prettier, CI',
-      'App shell, router and this About page',
-      'Transaction form and amount validation',
-      'Monthly budget and currency settings',
+      'Project setup: Vite, TypeScript, Vitest, ESLint, Prettier, CI and deploy',
+      'Base styles, app shell, hash router and this About page',
+      'Money utils, localStorage repositories and currency settings',
+      'Transaction form with validation',
+      'Budget status check and fixes from code review',
     ],
   },
   {
-    name: 'Evgenia',
+    name: 'Evgeniia',
     github: 'evgeniia-korolova',
     contributions: [
-      'GitHub organization, repository and task board',
-      'Transaction history and filters',
-      'Dashboard cards and balance',
-      'Charts, month comparison and demo data',
+      'GitHub organization, repository, task board and Git hooks',
+      'Data contract, demo data and data validators',
+      'Transaction logic: balance, filters and search',
+      'Transactions page: history, filters and period totals',
+      'Dashboard: summary, budget card, charts and month switcher',
     ],
   },
 ];

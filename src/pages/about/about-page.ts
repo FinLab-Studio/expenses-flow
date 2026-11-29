@@ -30,8 +30,8 @@ function createHero(settings: Settings): HTMLElement {
       createElement('p', {
         classNames: 'hero__description',
         textContent:
-          'FinLab is a personal finance tracker. Log income and expenses, set a monthly budget, ' +
-          'see where your money goes and compare months.',
+          'FinLab is a personal finance tracker. Log income and expenses, keep an eye on ' +
+          'a monthly budget, see where your money goes and compare months.',
       }),
       createElement('div', {
         classNames: 'hero__actions',
