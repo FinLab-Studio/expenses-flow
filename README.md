@@ -6,7 +6,7 @@ Team project of the RS School Fullstack Engineering course.
 
 - Live: https://finlab-studio.github.io/expenses-flow/ (deployed from `dev`)
 - Repository: https://github.com/FinLab-Studio/expenses-flow
-- Task board: GitHub Projects of the organization — https://github.com/orgs/FinLab-Studio/projects
+- Task board: GitHub Projects of the organization — https://github.com/orgs/FinLab-Studio/projects/1
 
 ## Features
 
