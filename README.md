@@ -17,10 +17,13 @@ Team project of the RS School Fullstack Engineering course.
 - **Dashboard** — balance, income and expenses of the month compared with the month before, monthly budget
   status (ok / close to limit / over), expenses for the last six months, spending by category
   (Chart.js), the latest transactions and a month switcher.
+- **Light and dark theme** — the switch at the bottom of the sidebar; on the first visit the app follows
+  the system setting.
 - **Data** stays in the browser (localStorage). On the first visit the app loads demo data for several
   months, so the charts are not empty.
-  Not in this release (planned): deleting transactions, managing categories, setting the budget limit
-  (it is fixed at 3000,00 for now), Firebase storage, splitting expenses.
+
+Not in this release (planned): deleting transactions, managing categories, setting the budget limit
+(it is fixed at 3000,00 for now), Firebase storage, splitting expenses.
 
 ## Team
 
@@ -40,8 +43,9 @@ No framework: SPA on vanilla TypeScript with a hash router.
 ## Requirements
 
 - Node.js 22.23.5 (see `.nvmrc`), npm 10
-  With nvm-windows: `nvm install 22.23.5`, then `nvm use 22.23.5`.
-  With nvm on macOS/Linux: `nvm install`, then `nvm use` (reads `.nvmrc`).
+
+With nvm-windows: `nvm install 22.23.5`, then `nvm use 22.23.5`.
+With nvm on macOS/Linux: `nvm install`, then `nvm use` (reads `.nvmrc`).
 
 ## Getting started
 
