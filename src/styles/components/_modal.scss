@@ -1,5 +1,8 @@
+@use '../mixins' as mx;
+
 // Modal window: a native <dialog> opened with showModal() (the transaction form; later categories).
 // Markup: dialog.modal > form.modal__form > header.modal__header · .modal__body · footer.modal__footer.
+// On the phone the same dialog is a bottom sheet (artboard MobileAddSheet): CSS only, no swipe.
 
 .modal {
   width: min(540px, 100% - 2 * var(--space-6));
@@ -41,4 +44,26 @@
   margin-top: var(--space-2);
   padding: var(--space-4) var(--space-6) var(--space-6);
   border-top: 1px solid var(--color-border-subtle);
+}
+
+@include mx.down(md) {
+  .modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100% - var(--space-6)); // a strip of the page stays visible above the sheet
+    margin: auto 0 0;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .modal__header {
+    padding: var(--space-4) var(--space-3) 0 var(--space-4);
+  }
+
+  .modal__body {
+    padding: var(--space-4) var(--space-4) var(--space-2);
+  }
+
+  .modal__footer {
+    padding: var(--space-4) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+  }
 }
