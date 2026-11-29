@@ -116,7 +116,7 @@
   }
 }
 
-// The icon on the tint of the category color (CATEGORY_COLORS: icon / tint)
+// The icon on the tint of the category color (CATEGORY_COLORS: icon / tint; dark theme — dark)
 .category-picker__icon {
   display: flex;
   align-items: center;
@@ -126,6 +126,12 @@
   color: var(--category-icon-color);
   background-color: var(--category-icon-tint);
   border-radius: var(--radius-md);
+
+  // Dark theme: the light shade of the category color on its faint tint (artboard NightDashboard)
+  :root[data-theme='dark'] & {
+    color: var(--category-icon-dark);
+    background-color: color-mix(in srgb, var(--category-icon-dark) 18%, transparent);
+  }
 
   svg {
     width: 18px;
