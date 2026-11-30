@@ -1,0 +1,30 @@
+@use '../mixins' as mx;
+
+// Page header: title and subtitle on the left; month switcher · currency chip · main action on the right.
+// On the phone the controls wrap under the title.
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.page-header__heading {
+  margin-right: auto;
+}
+
+.page-header__subtitle {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+}
+
+@include mx.down(md) {
+  .page-header {
+    gap: var(--space-3);
+  }
+
+  .page-header__heading h1 {
+    font-size: 1.5rem; // 24px, as in the mobile artboards
+  }
+}

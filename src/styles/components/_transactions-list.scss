@@ -1,0 +1,159 @@
+@use '../mixins' as mx;
+
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transaction-item {
+  display: grid;
+  // The last column is the Edit button (empty when the list has no onEdit)
+  grid-template-columns:
+    minmax(90px, 0.8fr)
+    minmax(100px, 1.5fr)
+    minmax(90px, 1fr)
+    minmax(90px, auto)
+    auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+
+  &__date {
+    color: var(--color-text-muted);
+    font-size: 12px;
+  }
+
+  &__content {
+    display: contents;
+  }
+
+  &__icon-wrapper {
+    display: none;
+  }
+
+  &__details {
+    display: contents;
+  }
+
+  &__description {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--color-text);
+    font-size: 14px;
+  }
+
+  &__category {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-muted);
+    font-size: 14px;
+  }
+
+  &__amount {
+    justify-self: end;
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  // The 44px touch area overlaps the row padding, so the row stays as tall as without it
+  &__edit {
+    margin-block: calc(-1 * var(--space-2));
+  }
+}
+
+.transaction-item__category-marker {
+  display: none;
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.transaction-item__category-marker--visible {
+  display: block;
+}
+
+@include mx.down(md) {
+  .transaction-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 0;
+
+    &__date {
+      font-size: 12px;
+    }
+
+    &__content {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    &__icon-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--category-icon-tint);
+      color: var(--category-icon-color);
+
+      // Dark theme: the light shade of the category color on its faint tint (artboard NightDashboard)
+      :root[data-theme='dark'] & {
+        background-color: color-mix(in srgb, var(--category-icon-dark) 18%, transparent);
+        color: var(--category-icon-dark);
+      }
+    }
+
+    &__icon {
+      width: 22px;
+      height: 22px;
+    }
+
+    &__icon-fallback {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    &__details {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 4px;
+    }
+
+    &__description,
+    &__category {
+      font-size: 13px;
+    }
+
+    &__amount {
+      font-size: 14px;
+    }
+
+    &__category-marker {
+      display: none;
+    }
+  }
+}
+
+.transaction-list__empty {
+  padding: var(--space-8);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.transaction-item__amount--income {
+  color: var(--color-income);
+}
