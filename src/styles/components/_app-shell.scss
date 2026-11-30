@@ -1,4 +1,7 @@
-// App shell (desktop): sidebar 232px + page. The phone layout (bottom menu) comes with the responsive task.
+@use '../mixins' as mx;
+
+// App shell. Desktop: sidebar 232px + page. Phone (< 768px): the same <nav> becomes a top bar
+// (logo, theme switch) and its links a bottom menu of 3 tabs — CSS only, as in the mobile artboards.
 
 .app-shell {
   display: grid;
@@ -116,4 +119,94 @@
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
+}
+
+// Phone: top bar + bottom menu (artboards MobileDashboard, MobileTransactions)
+@include mx.down(md) {
+  .app-shell {
+    display: block;
+  }
+
+  .sidebar {
+    z-index: 10;
+    flex-direction: row;
+    gap: var(--space-3);
+    align-items: center;
+    height: auto;
+    padding: var(--space-3) var(--space-4);
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .sidebar__logo {
+    margin-right: auto;
+    padding: 0;
+    font-size: 19px;
+  }
+
+  .sidebar__links {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    padding: 6px var(--space-2) calc(var(--space-2) + env(safe-area-inset-bottom));
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+  }
+
+  // A tab: the icon over the title; the current tab has its icon in a tinted pill
+  .sidebar__link {
+    flex-direction: column;
+    gap: 3px;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0;
+    font-size: 11px;
+
+    svg {
+      box-sizing: content-box;
+      padding: 2px var(--space-4);
+      border-radius: var(--radius-pill);
+    }
+
+    &:hover,
+    &[aria-current='page'] {
+      background-color: transparent;
+    }
+
+    &[aria-current='page'] {
+      font-weight: var(--font-weight-semibold);
+
+      svg {
+        background-color: var(--color-primary-soft);
+      }
+    }
+  }
+
+  // The theme switch in the top bar: icons only, the words stay for screen readers
+  .sidebar__footer {
+    flex-direction: row;
+    margin-top: 0;
+
+    .theme-switch__option {
+      min-width: var(--size-touch);
+      padding: 0 var(--space-2);
+    }
+
+    .theme-switch__label {
+      @include mx.visually-hidden;
+    }
+  }
+
+  .sidebar__note {
+    display: none;
+  }
+
+  // Room under the page for the fixed bottom menu
+  .app-main {
+    padding: var(--space-4) var(--space-4) calc(88px + env(safe-area-inset-bottom));
+  }
 }

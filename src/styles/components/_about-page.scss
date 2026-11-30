@@ -1,4 +1,6 @@
-// About page (desktop): hero, feature cards, team. The phone layout comes with the responsive task.
+@use '../mixins' as mx;
+
+// About page: hero, feature cards, team. Phone layout — at the end of the file.
 
 // The router's .page root: About sections are further apart than blocks on other pages.
 .about-page {
@@ -280,4 +282,42 @@
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
+}
+
+// Phone (artboard MobileAbout): one column; the hero is text and full-width buttons, without the preview
+@include mx.down(md) {
+  .about-page {
+    gap: var(--space-8);
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-5) var(--space-4);
+
+    > * {
+      flex: none;
+    }
+  }
+
+  .hero__title {
+    font-size: 2rem; // 32px
+  }
+
+  .hero__description {
+    font-size: 1rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+  }
+
+  .budget-preview {
+    display: none;
+  }
+
+  .features,
+  .team {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

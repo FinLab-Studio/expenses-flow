@@ -19,6 +19,8 @@ Team project of the RS School Fullstack Engineering course.
   (Chart.js), the latest transactions and a month switcher.
 - **Light and dark theme** — the switch at the bottom of the sidebar; on the first visit the app follows
   the system setting.
+- **Phone layout** (from 390px wide) — a top bar with the theme switch, a bottom menu with three tabs and
+  the transaction dialog as a bottom sheet.
 - **Data** stays in the browser (localStorage). On the first visit the app loads demo data for several
   months, so the charts are not empty.
 
